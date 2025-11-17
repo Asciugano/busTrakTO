@@ -1,13 +1,15 @@
 import express from "express";
+import { config } from "dotenv";
+import veicleRoute from "./routes/veicles.route.js";
+
+config();
 
 const app = express();
-const PORT = 4444
+const PORT = process.env.PORT || 3000
 
 app.use(express.json())
 
-app.get("/", (req, res) => {
-  res.json({ message: "Ciao gtt" });
-});
+app.use("/veicles", veicleRoute);
 
 app.listen(PORT, () => {
   console.log(`Server is listening on ${PORT}`);
